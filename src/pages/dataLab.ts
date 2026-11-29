@@ -17,7 +17,7 @@ import type { Page } from "./page";
 
 const MAX_LAYERS = 3;
 const MAX_POINTS = 6;
-const SERIES_COLORS = ["#38bdf8", "#f59e0b", "#a78bfa"];
+const SERIES_COLORS = ["#9fd3e6", "#f4b26b", "#f2a7c3"];
 
 interface LabLayer {
   id: string;

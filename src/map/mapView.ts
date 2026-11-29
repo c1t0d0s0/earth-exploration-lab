@@ -15,20 +15,20 @@ function baseStyle(): StyleSpecification {
       base: { type: "vector", url: "https://demotiles.maplibre.org/tiles/tiles.json" },
     },
     layers: [
-      { id: "background", type: "background", paint: { "background-color": "#0a1530" } },
+      { id: "background", type: "background", paint: { "background-color": "#14211c" } },
       {
         id: "countries-fill",
         type: "fill",
         source: "base",
         "source-layer": "countries",
-        paint: { "fill-color": "#26324d" },
+        paint: { "fill-color": "#2a4238" },
       },
       {
         id: "countries-boundary",
         type: "line",
         source: "base",
         "source-layer": "countries",
-        paint: { "line-color": "rgba(226,232,240,0.55)", "line-width": ["interpolate", ["linear"], ["zoom"], 1, 0.4, 6, 1.2] },
+        paint: { "line-color": "rgba(238,241,228,0.55)", "line-width": ["interpolate", ["linear"], ["zoom"], 1, 0.4, 6, 1.2] },
       },
     ],
   };

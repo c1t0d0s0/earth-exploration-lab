@@ -1,23 +1,29 @@
+/* 黒板とチョークをもとにした見た目（まいにち理科ノート・理科ラボの暗い画面と同じ配色）。OS 設定に関係なく常に黒板にする */
 :root {
   color-scheme: dark;
-  --bg: #050b1f;
-  --bg-2: #0b1430;
-  --surface: #111c3d;
-  --surface-2: #17244d;
-  --border: rgba(148, 163, 184, 0.22);
-  --text: #e8eefc;
-  --text-muted: #a9b6d3;
-  --accent: #38bdf8;
-  --accent-2: #a78bfa;
-  --accent-strong: #0ea5e9;
-  --warn-bg: rgba(250, 204, 21, 0.1);
-  --warn-border: rgba(250, 204, 21, 0.45);
-  --error: #fca5a5;
-  --tag-a: #38bdf8;
-  --tag-b: #f59e0b;
-  --radius: 12px;
-  --radius-sm: 8px;
-  --shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
-  --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  --bg: #14211c;
+  --bg-2: #182821;
+  --surface: #1d2f28;
+  --surface-2: #24382f;
+  --border: #2f4a40;
+  --rule: #4f8a76;
+  --grid: #24382f;
+  --text: #eef1e4;
+  --text-muted: #a3b3a8;
+  --on-chalk: #14211c;
+  --accent: #f3e08a;
+  --accent-2: #9fd3e6;
+  --accent-strong: #e8cf5a;
+  --warn-bg: #48431f;
+  --warn-border: #8a7417;
+  --error: #ff8d7d;
+  --tag-a: #9fd3e6;
+  --tag-b: #f4b26b;
+  --overlay: rgb(20 33 28 / 0.9);
+  --radius: 4px;
+  --radius-sm: 3px;
+  --shadow: 0 4px 14px rgb(0 0 0 / 0.3);
+  --font: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+  --hand: "Klee One", "UD Digi Kyokasho N-R", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
   --header-h: 56px;
 }

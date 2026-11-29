@@ -14,11 +14,11 @@ body {
   line-height: 1.7;
   color: var(--text);
   background: var(--bg);
-  background-image: radial-gradient(1px 1px at 20% 30%, rgba(255, 255, 255, 0.5), transparent),
-    radial-gradient(1px 1px at 70% 80%, rgba(255, 255, 255, 0.4), transparent),
-    radial-gradient(1.5px 1.5px at 40% 60%, rgba(255, 255, 255, 0.35), transparent),
-    radial-gradient(1px 1px at 85% 15%, rgba(255, 255, 255, 0.45), transparent);
-  background-size: 400px 400px;
+  /* 黒板に残ったチョークのうすいムラ */
+  background-image: radial-gradient(ellipse 60% 40% at 15% 20%, rgb(238 241 228 / 0.035), transparent 70%),
+    radial-gradient(ellipse 50% 35% at 85% 70%, rgb(238 241 228 / 0.03), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 50% 100%, rgb(238 241 228 / 0.025), transparent 70%);
+  background-attachment: fixed;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -29,6 +29,8 @@ a {
 h1,
 h2,
 h3 {
+  font-family: var(--hand);
+  font-weight: 600;
   line-height: 1.35;
   margin: 0 0 0.5em;
 }
@@ -47,6 +49,10 @@ main {
   flex: 1;
   outline: none;
 }
+/* ページ切り替え時にプログラムで main へフォーカスを移すため、わく線は出さない */
+main:focus-visible {
+  outline: none;
+}
 .sr-only {
   position: absolute;
   width: 1px;
@@ -59,7 +65,7 @@ main {
   left: -999px;
   top: 0;
   background: var(--accent);
-  color: #000;
+  color: var(--on-chalk);
   padding: 8px 12px;
   z-index: 100;
 }
@@ -77,15 +83,16 @@ main {
   align-items: center;
   gap: 16px;
   padding: 0 16px;
-  background: rgba(5, 11, 31, 0.92);
-  border-bottom: 1px solid var(--border);
+  background: rgb(20 33 28 / 0.94);
+  border-bottom: 1px solid var(--rule);
   position: sticky;
   top: 0;
   z-index: 20;
   backdrop-filter: blur(6px);
 }
 .brand {
-  font-weight: 700;
+  font-family: var(--hand);
+  font-weight: 600;
   color: var(--text);
   text-decoration: none;
   white-space: nowrap;
@@ -151,9 +158,9 @@ main {
   cursor: not-allowed;
 }
 .btn-primary {
-  background: linear-gradient(135deg, var(--accent-strong), #6366f1);
-  border-color: transparent;
-  color: #fff;
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--on-chalk);
   font-weight: 700;
 }
 .btn-sm {
@@ -168,9 +175,9 @@ main {
 .btn-play {
   min-width: 52px;
   font-size: 1.1rem;
-  background: var(--accent-strong);
-  color: #fff;
-  border-color: transparent;
+  background: var(--text);
+  color: var(--on-chalk);
+  border-color: var(--text);
 }
 .link-btn {
   background: none;
@@ -236,7 +243,7 @@ input[type="range"] {
 .tag-a,
 .tag-b {
   font-weight: 700;
-  color: #000;
+  color: var(--on-chalk);
   border-radius: 4px;
   padding: 0 6px;
 }
@@ -264,8 +271,8 @@ input[type="range"] {
   cursor: pointer;
 }
 .segmented button[aria-checked="true"] {
-  background: var(--accent-strong);
-  color: #fff;
+  background: var(--text);
+  color: var(--on-chalk);
 }
 .row {
   display: flex;
@@ -332,7 +339,7 @@ input[type="range"] {
   color: var(--error);
 }
 .caution {
-  color: #fde68a;
+  color: var(--accent);
   font-size: 0.9rem;
 }
 .caution-box {
@@ -382,7 +389,7 @@ input[type="range"] {
   border-radius: 3px;
   margin-right: 6px;
   vertical-align: -2px;
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  border: 1px solid rgb(238 241 228 / 0.4);
 }
 details summary {
   cursor: pointer;
@@ -529,7 +536,7 @@ details summary {
 .tm-pane .map {
   position: absolute;
   inset: 0;
-  background: #0a1530;
+  background: var(--bg);
 }
 .map-bottom {
   border-top: 1px solid var(--border);
@@ -546,7 +553,7 @@ details summary {
   gap: 8px;
   align-items: center;
   font-size: 0.85rem;
-  background: rgba(5, 11, 31, 0.85);
+  background: var(--overlay);
   border: 1px solid var(--border);
   border-radius: 999px;
   padding: 4px 12px;
@@ -603,7 +610,7 @@ details summary {
 }
 .dataset-btn[aria-pressed="true"] {
   border-color: var(--accent);
-  background: linear-gradient(90deg, rgba(56, 189, 248, 0.25), var(--surface));
+  background: linear-gradient(90deg, rgb(243 224 138 / 0.18), var(--surface));
   font-weight: 700;
 }
 .ds-icon {
@@ -692,8 +699,8 @@ details summary {
   left: var(--swipe, 50%);
   width: 3px;
   margin-left: -1px;
-  background: #fff;
-  box-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
+  background: var(--text);
+  box-shadow: 0 0 8px rgb(0 0 0 / 0.6);
   pointer-events: none;
   z-index: 3;
 }
@@ -713,7 +720,7 @@ details summary {
   font-weight: 700;
   padding: 2px 10px;
   border-radius: 6px;
-  color: #000;
+  color: var(--on-chalk);
   pointer-events: none;
 }
 .tm-label-a {
@@ -800,7 +807,7 @@ details summary {
   max-width: min(300px, calc(100% - 20px));
 }
 .legend-mini {
-  background: rgba(5, 11, 31, 0.85);
+  background: var(--overlay);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   padding: 6px 8px;
@@ -885,20 +892,20 @@ details summary {
   font-weight: 400;
 }
 .values-table tr.selected {
-  background: rgba(56, 189, 248, 0.12);
+  background: rgb(243 224 138 / 0.12);
 }
 .pt-marker {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: #fff;
-  color: #000;
+  background: var(--text);
+  color: var(--on-chalk);
   font-weight: 700;
   font-size: 0.85rem;
   display: grid;
   place-items: center;
   border: 3px solid var(--bg);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.5);
   cursor: pointer;
 }
 .pt-marker.selected {
@@ -942,11 +949,11 @@ details summary {
   height: auto;
 }
 .scatter-bg {
-  fill: rgba(255, 255, 255, 0.03);
+  fill: rgb(238 241 228 / 0.03);
   stroke: var(--border);
 }
 .scatter-grid {
-  stroke: rgba(148, 163, 184, 0.15);
+  stroke: rgb(238 241 228 / 0.12);
 }
 .scatter-tick {
   fill: var(--text-muted);
@@ -959,11 +966,11 @@ details summary {
 .scatter-pt {
   fill: var(--accent-2);
   fill-opacity: 0.8;
-  stroke: #fff;
+  stroke: var(--text);
   stroke-width: 0.6;
 }
 .scatter-fit {
-  stroke: #fde68a;
+  stroke: var(--accent);
   stroke-width: 2;
   stroke-dasharray: 5 4;
 }
@@ -990,8 +997,9 @@ details summary {
   width: 100%;
   margin: 0 auto;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #7dd3fc 0%, #1d4ed8 35%, #0b1a4a 70%, #050b1f 100%);
-  box-shadow: 0 0 60px rgba(56, 189, 248, 0.45), inset -30px -30px 60px rgba(0, 0, 0, 0.6);
+  /* チョークで描いた地球：うすい水色の海と、白いチョークのふち線 */
+  background: radial-gradient(circle at 35% 30%, rgb(159 211 230 / 0.42) 0%, rgb(159 211 230 / 0.2) 55%, rgb(159 211 230 / 0.08) 100%), var(--bg);
+  box-shadow: 0 0 0 3px rgb(238 241 228 / 0.85), 0 0 0 9px rgb(238 241 228 / 0.12), inset -24px -24px 50px rgb(0 0 0 / 0.35);
   position: relative;
   overflow: hidden;
 }
@@ -999,9 +1007,9 @@ details summary {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 30% 18% at 40% 40%, rgba(34, 197, 94, 0.75), transparent 70%),
-    radial-gradient(ellipse 22% 30% at 62% 62%, rgba(132, 204, 22, 0.6), transparent 70%),
-    radial-gradient(ellipse 40% 10% at 50% 25%, rgba(255, 255, 255, 0.55), transparent 70%);
+  background: radial-gradient(ellipse 30% 18% at 40% 40%, rgb(168 216 160 / 0.8), transparent 70%),
+    radial-gradient(ellipse 22% 30% at 62% 62%, rgb(168 216 160 / 0.65), transparent 70%),
+    radial-gradient(ellipse 40% 10% at 50% 25%, rgb(238 241 228 / 0.6), transparent 70%);
   animation: drift 30s linear infinite;
 }
 @keyframes drift {
@@ -1034,6 +1042,15 @@ details summary {
 .section {
   margin-top: 36px;
 }
+/* 黒板の方眼（姉妹サイトと同じ 1.5rem 格子） */
+.home .section {
+  padding: 20px clamp(12px, 3vw, 24px) 24px;
+  background-color: var(--bg-2);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 1.5rem 1.5rem;
+  background-position: -1px -1px;
+  box-shadow: 0 0 0 1px var(--rule);
+}
 .section h2 {
   font-size: 1.35rem;
 }
@@ -1042,7 +1059,7 @@ details summary {
 }
 .today-canvas {
   margin-top: 10px;
-  background: #0a1530;
+  background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   aspect-ratio: 2 / 1;
@@ -1070,7 +1087,7 @@ details summary {
 .discovery-card {
   display: block;
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--rule);
   border-radius: var(--radius);
   padding: 16px;
   color: var(--text);
@@ -1145,7 +1162,7 @@ a.feature-card:hover,
   transform: translateY(-2px);
 }
 .mission-card.cleared {
-  border-color: rgba(250, 204, 21, 0.55);
+  border-color: var(--warn-border);
 }
 .mission-card h3 {
   font-size: 1.05rem;
@@ -1165,7 +1182,7 @@ a.feature-card:hover,
   margin-left: 0;
 }
 .mission-stars {
-  color: #facc15 !important;
+  color: var(--accent) !important;
   letter-spacing: 0.1em;
   margin: 0;
 }
@@ -1174,20 +1191,20 @@ a.feature-card:hover,
   letter-spacing: normal;
 }
 .badge.diff-1 {
-  background: rgba(34, 197, 94, 0.2);
-  color: #86efac;
+  background: rgb(168 216 160 / 0.18);
+  color: #a8d8a0;
 }
 .badge.diff-2 {
-  background: rgba(56, 189, 248, 0.2);
-  color: #7dd3fc;
+  background: rgb(159 211 230 / 0.18);
+  color: #9fd3e6;
 }
 .badge.diff-3 {
-  background: rgba(244, 63, 94, 0.2);
-  color: #fda4af;
+  background: rgb(255 141 125 / 0.18);
+  color: #ff8d7d;
 }
 .badge-clear {
-  background: rgba(250, 204, 21, 0.2) !important;
-  color: #fde68a !important;
+  background: rgb(243 224 138 / 0.18) !important;
+  color: var(--accent) !important;
 }
 .hint-list {
   margin: 0 0 8px;
@@ -1218,7 +1235,7 @@ a.feature-card:hover,
 }
 .choice:has(input:checked) {
   border-color: var(--accent);
-  background: rgba(56, 189, 248, 0.12);
+  background: rgb(243 224 138 / 0.12);
 }
 .choice input {
   width: 18px;
@@ -1233,16 +1250,16 @@ a.feature-card:hover,
   margin-top: 10px;
   padding: 10px 12px;
   border-radius: var(--radius-sm);
-  background: rgba(34, 197, 94, 0.12);
-  border: 1px solid rgba(34, 197, 94, 0.5);
+  background: rgb(168 216 160 / 0.12);
+  border: 1px solid rgb(168 216 160 / 0.5);
 }
 .correct-title {
   font-weight: 700;
   font-size: 1.1rem;
-  color: #86efac;
+  color: #a8d8a0;
 }
 .correct-title span {
-  color: #facc15;
+  color: var(--accent);
 }
 .facts {
   margin-top: 10px;
@@ -1253,7 +1270,7 @@ a.feature-card:hover,
   padding-left: 1.2em;
 }
 .place-marker {
-  background: rgba(5, 11, 31, 0.9);
+  background: var(--overlay);
   color: var(--text);
   border: 1px solid var(--accent);
   border-radius: 999px;
@@ -1305,18 +1322,18 @@ a.feature-card:hover,
 }
 .rank-num.rank-1,
 .rank-marker.rank-1 {
-  background: #facc15;
-  color: #000;
+  background: var(--accent);
+  color: var(--on-chalk);
 }
 .rank-num.rank-2,
 .rank-marker.rank-2 {
-  background: #cbd5e1;
-  color: #000;
+  background: #d5dbd2;
+  color: var(--on-chalk);
 }
 .rank-num.rank-3,
 .rank-marker.rank-3 {
-  background: #d97706;
-  color: #000;
+  background: var(--tag-b);
+  color: var(--on-chalk);
 }
 .rank-name {
   overflow-wrap: anywhere;
@@ -1337,13 +1354,13 @@ a.feature-card:hover,
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  border: 2px solid #fff;
+  border: 2px solid var(--text);
   background: var(--surface-2);
   color: var(--text);
   font-weight: 700;
   font-size: 0.8rem;
   cursor: pointer;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.5);
   padding: 0;
 }
 
@@ -1369,7 +1386,7 @@ a.feature-card:hover,
 }
 .sat-card[aria-checked="true"] {
   border-color: var(--accent);
-  background: rgba(56, 189, 248, 0.12);
+  background: rgb(243 224 138 / 0.12);
 }
 .sat-name {
   font-weight: 700;
@@ -1386,12 +1403,12 @@ a.feature-card:hover,
   white-space: nowrap;
 }
 .src-official {
-  background: rgba(34, 197, 94, 0.2);
-  color: #86efac;
+  background: rgb(168 216 160 / 0.18);
+  color: #a8d8a0;
 }
 .src-calc {
-  background: rgba(167, 139, 250, 0.2);
-  color: #c4b5fd;
+  background: rgb(242 167 195 / 0.18);
+  color: #f2a7c3;
 }
 .kind-flags {
   list-style: none;
@@ -1409,7 +1426,7 @@ a.feature-card:hover,
 }
 .sim-clock {
   display: inline-block;
-  background: rgba(5, 11, 31, 0.85);
+  background: var(--overlay);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   padding: 4px 10px;
@@ -1418,7 +1435,7 @@ a.feature-card:hover,
 }
 .sat-marker {
   font-size: 26px;
-  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.9));
+  filter: drop-shadow(0 0 6px rgb(238 241 228 / 0.8));
 }
 .sim-figure {
   margin: 0 0 8px;
@@ -1431,7 +1448,7 @@ a.feature-card:hover,
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   image-rendering: pixelated;
-  background: #0a1530;
+  background: var(--bg);
 }
 .pre-line {
   white-space: pre-line;

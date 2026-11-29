@@ -207,7 +207,7 @@ function mountMission(root: HTMLElement, mission: Mission): () => void {
     }
   }
   if (mission.map.marker) {
-    placeMarkers.push(new Marker({ color: "#f59e0b" }).setLngLat(mission.map.marker).addTo(map));
+    placeMarkers.push(new Marker({ color: "#f4b26b" }).setLngLat(mission.map.marker).addTo(map));
   }
 
   async function inspect(lon: number, lat: number, name?: string) {
@@ -223,7 +223,7 @@ function mountMission(root: HTMLElement, mission: Mission): () => void {
     if (c.type === "find-point" && !finished) {
       // 答えの候補として選ぶ
       picked?.marker.remove();
-      const marker = new Marker({ color: "#38bdf8" }).setLngLat([lon, lat]).addTo(map);
+      const marker = new Marker({ color: "#9fd3e6" }).setLngLat([lon, lat]).addTo(map);
       picked = { lon, lat, marker };
       renderAnswer();
     }
@@ -319,7 +319,7 @@ function mountMission(root: HTMLElement, mission: Mission): () => void {
       const ds = ev.ds;
       facts.push(`最も値が大きかったのは ${placeLabel(ev.peak.lon, ev.peak.lat)}（約300km四方の平均 ${formatNumber(ev.peak.value + (ds.displayOffset ?? 0))} ${ds.unitLabel}）`);
       facts.push(`使ったデータ：${ds.shortName}・${formatDateJa(ev.date, ds.temporal)}`);
-      new Marker({ color: "#f43f5e" }).setLngLat([ev.peak.lon, ev.peak.lat]).addTo(map);
+      new Marker({ color: "#ff8d7d" }).setLngLat([ev.peak.lon, ev.peak.lat]).addTo(map);
       map.flyTo({ center: [ev.peak.lon, ev.peak.lat], zoom: 3 });
     }
     setChildren(

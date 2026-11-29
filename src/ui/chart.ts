@@ -28,8 +28,8 @@ export function timeSeriesChart(series: ChartSeries[], opts: { height?: number; 
   const plotEl = h("div", { class: "chart-plot", role: "img", "aria-label": `${opts.title ?? "時系列グラフ"}。数値はグラフの下の表で確認できます。` });
   wrap.appendChild(plotEl);
 
-  const axisColor = getComputedStyle(document.documentElement).getPropertyValue("--text-muted").trim() || "#94a3b8";
-  const gridColor = "rgba(148,163,184,0.15)";
+  const axisColor = getComputedStyle(document.documentElement).getPropertyValue("--text-muted").trim() || "#a3b3a8";
+  const gridColor = "rgba(238,241,228,0.12)";
   const plot = new uPlot(
     {
       width: Math.max(280, plotEl.clientWidth || 600),

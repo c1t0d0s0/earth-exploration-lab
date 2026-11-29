@@ -132,7 +132,7 @@ export const satellitePage: Page = {
 
     const map: MlMap = createMap(mapEl, { center: [target.lon, target.lat], zoom: 1.2 });
     const satMarker = new Marker({ element: h("div", { class: "sat-marker", "aria-hidden": "true" }, "🛰️") });
-    const targetMarker = new Marker({ color: "#f59e0b" });
+    const targetMarker = new Marker({ color: "#f4b26b" });
 
     // ---------------------------------------------------------------- panels
     function renderSats() {
@@ -439,8 +439,8 @@ export const satellitePage: Page = {
       if (disposed) return;
       map.addSource("sim-swath", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
       map.addSource("sim-track", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
-      map.addLayer({ id: "sim-swath", type: "fill", source: "sim-swath", paint: { "fill-color": ["case", ["get", "hit"], "#f59e0b", "#38bdf8"], "fill-opacity": ["case", ["get", "hit"], 0.55, 0.28] } });
-      map.addLayer({ id: "sim-track", type: "line", source: "sim-track", paint: { "line-color": "#e0f2fe", "line-width": 1.5, "line-dasharray": [2, 2] } });
+      map.addLayer({ id: "sim-swath", type: "fill", source: "sim-swath", paint: { "fill-color": ["case", ["get", "hit"], "#f4b26b", "#9fd3e6"], "fill-opacity": ["case", ["get", "hit"], 0.55, 0.28] } });
+      map.addLayer({ id: "sim-track", type: "line", source: "sim-track", paint: { "line-color": "#eef1e4", "line-width": 1.5, "line-dasharray": [2, 2] } });
       targetMarker.setLngLat([target.lon, target.lat]).addTo(map);
       rebuild();
     });

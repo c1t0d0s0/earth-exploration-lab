@@ -297,7 +297,7 @@ export const rankingPage: Page = {
       if (r.monthly && def.type === "grid") {
         const monthlyUnit = def.monthUnitLabel ?? def.unitLabel;
         const chart = timeSeriesChart(
-          [{ label: def.valueLabel.replace(/（.*）/, ""), unit: monthlyUnit || "単位なし", color: "#38bdf8", points: r.monthly.map((v, m) => ({ t: Date.UTC(year!, m, 1), v })) }],
+          [{ label: def.valueLabel.replace(/（.*）/, ""), unit: monthlyUnit || "単位なし", color: "#9fd3e6", points: r.monthly.map((v, m) => ({ t: Date.UTC(year!, m, 1), v })) }],
           { title: `${r.name}の月ごとの変化`, height: 200 },
         );
         box.append(h("h3", null, `${year}年の月ごとの変化`), chart.el);
